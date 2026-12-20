@@ -1,6 +1,6 @@
 # UzMatch
 
-[English](README.md) · [Brauzerda sinab koʻring](https://colab.research.google.com/github/ravshanbek-ds/uzmatch/blob/main/examples/quickstart.ipynb) · [SQLite misoli](examples/catalog.py)
+[English](README.md) · [Brauzerda sinab koʻring](https://ravshanbek-ds.github.io/uzmatch/) · [PyPI](https://pypi.org/project/uzmatch/) · [Colab](https://colab.research.google.com/github/ravshanbek-ds/uzmatch/blob/main/examples/quickstart.ipynb) · [SQLite misoli](examples/catalog.py)
 
 Python 3.10 yoki yangiroq · MIT · Qoʻshimcha kutubxona talab qilinmaydi
 
@@ -9,10 +9,10 @@ UzMatch lotin va kirill yozuvidagi oʻzbekcha matndan soʻz qidiradi. Masalan, m
 ## Oʻrnatish
 
 ```sh
-python -m pip install git+https://github.com/ravshanbek-ds/uzmatch.git@v0.2.0
+python -m pip install uzmatch
 ```
 
-Bu buyruq uchun Git kerak. Git oʻrnatilmagan boʻlsa, [arxivni yuklab oling](https://github.com/ravshanbek-ds/uzmatch/releases/tag/v0.2.0) va uni ochib, loyiha papkasida `python -m pip install .` buyrugʻini bajaring.
+[Demo sahifasida](https://ravshanbek-ds.github.io/uzmatch/) hech narsa oʻrnatmasdan qidirib koʻring. Matn va qidiruv soʻzini oʻzgartiring, soʻng “Kodni nusxalash” tugmasi bilan oʻzingizga mos Python kodini oling.
 
 ## Bot yoki saytda qidirish
 
