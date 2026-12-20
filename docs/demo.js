@@ -46,7 +46,7 @@ function render() {
   el("hint").textContent = !spans ? ["Qidiruv so‘zini kiriting.", "Enter a searchable word."][en]
     : loose ? ["Apostrofsiz qidiruvda olma va oʻlma bir xil hisoblanadi.", "Ignoring apostrophes makes olma and oʻlma match the same query."][en]
     : ["[a:b] matndagi a-belgidan b-belgigacha bo‘lgan qism. Hisob 0 dan boshlanadi, b kirmaydi.", "[a:b] gives the original Python slice. The first index is zero and the end is excluded."][en];
-  const code = ["from uzmatch import finditer, search_key", "", "text = " + JSON.stringify(source),
+  const code = ["# python -m pip install uzmatch", "from uzmatch import finditer, search_key", "", "text = " + JSON.stringify(source),
     "query = " + JSON.stringify(query), "loose = " + (loose ? "True" : "False"),
     "if search_key(query, loose=loose):",
     "    for hit in finditer(text, query, loose=loose, whole_word=" + (whole ? "True" : "False") + "):",
