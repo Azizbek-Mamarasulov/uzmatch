@@ -5,15 +5,22 @@ import json
 import sys
 from contextlib import nullcontext
 from dataclasses import asdict
+from importlib.metadata import PackageNotFoundError, version
 
 from . import finditer, search_key
 
 
 def main() -> int:
-    for stream in (sys.stdin, sys.stdout):
-        if hasattr(stream, "reconfigure") and not stream.isatty():
-            stream.reconfigure(encoding="utf-8")
-    parser = argparse.ArgumentParser(description=__doc__)
+    if hasattr(sys.stdin, "reconfigure") and not sys.stdin.isatty():
+        sys.stdin.reconfigure(encoding="utf-8-sig", errors="strict")
+    if hasattr(sys.stdout, "reconfigure") and not sys.stdout.isatty():
+        sys.stdout.reconfigure(encoding="utf-8")
+    parser = argparse.ArgumentParser(prog="uzmatch", description=__doc__)
+    try:
+        release = version("uzmatch")
+    except PackageNotFoundError:
+        release = "source checkout"
+    parser.add_argument("--version", action="version", version=f"%(prog)s {release}")
     parser.add_argument("query", help="Literal text in Uzbek Latin or Cyrillic")
     parser.add_argument(
         "file", nargs="?", default="-", help="UTF-8 input file (default: stdin)"

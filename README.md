@@ -1,8 +1,10 @@
-# UzMatch
+# UzMatch · Uzbek text search for Python
 
 **Find Uzbek text across Latin and Cyrillic scripts. Highlight the original spelling.**
 
-[Oʻzbekcha qoʻllanma](README.uz.md) · Python 3.10+ · MIT · No runtime dependencies
+[Oʻzbekcha qoʻllanma](https://github.com/ravshanbek-ds/uzmatch/blob/main/README.uz.md) · [Try in Colab](https://colab.research.google.com/github/ravshanbek-ds/uzmatch/blob/main/examples/quickstart.ipynb) · [SQLite example](https://github.com/ravshanbek-ds/uzmatch/blob/main/examples/catalog.py)
+
+Python 3.10+ · MIT · No runtime dependencies
 
 A customer types `o'zbekiston`. The document says `Ўзбекистон`. UzMatch returns the exact substring and its location, even when one Cyrillic character expands into several Latin characters.
 
@@ -22,10 +24,21 @@ for hit in finditer(text, "o'zbekiston"):
 ## Install
 
 ```sh
-python -m pip install git+https://github.com/ravshanbek-ds/uzmatch.git
+python -m pip install git+https://github.com/ravshanbek-ds/uzmatch.git@v0.2.0
 ```
 
-Or clone the repository and run `python -m pip install .` in its root. All searches run locally.
+This command requires Git. You can also download the [release source](https://github.com/ravshanbek-ds/uzmatch/releases/tag/v0.2.0), extract it and run `python -m pip install .` in its root. UzMatch processes text locally.
+
+## Highlight a result on a web page
+
+```python
+from uzmatch import highlight_html
+
+print(highlight_html("Қўқон & Qo‘qon", "qoqon", loose=True))
+# <mark>Қўқон</mark> &amp; <mark>Qo‘qon</mark>
+```
+
+Pass plain text. The function escapes both matched and unmatched text and returns a fragment for the body of an HTML page. Keep it out of JavaScript, CSS and HTML attributes.
 
 ## Choose how to match
 
@@ -75,6 +88,6 @@ The CLI processes one line at a time. Line numbers start at 1, and offsets start
 
 ## Contribute
 
-Run `python -m unittest discover -s tests -v`. For a new spelling case, include an example with the input, query and expected span. Use invented examples without personal information.
+Found a spelling we missed? [Send a small example](https://github.com/ravshanbek-ds/uzmatch/issues/new?template=matching.md) in Uzbek or English. Include the text, query and expected match. Use invented examples without personal information.
 
-[MIT license](LICENSE)
+[Contributing](https://github.com/ravshanbek-ds/uzmatch/blob/main/CONTRIBUTING.md) · [Changelog](https://github.com/ravshanbek-ds/uzmatch/blob/main/CHANGELOG.md) · [MIT license](https://github.com/ravshanbek-ds/uzmatch/blob/main/LICENSE)

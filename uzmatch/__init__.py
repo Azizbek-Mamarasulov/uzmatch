@@ -2,8 +2,9 @@
 
 from collections.abc import Iterator
 from dataclasses import dataclass
+from html import escape
 
-__all__ = ["Match", "finditer", "search_key"]
+__all__ = ["Match", "finditer", "highlight_html", "search_key"]
 
 _CYR = {
     "а": "a",
@@ -58,6 +59,7 @@ class Match:
 
 def _units(text: str, loose: bool) -> Iterator[tuple[int, int, str]]:
     i = 0
+    previous = ""
     while i < len(text):
         start = i
         ch = text[i].lower()
@@ -71,12 +73,11 @@ def _units(text: str, loose: bool) -> Iterator[tuple[int, int, str]]:
             i += 1
         elif ch in _MARKS:
             key = "'"
-        elif ch == "е" and (
-            not start or not text[start - 1].isalpha() or text[start - 1].lower() in _BEFORE_YE
-        ):
+        elif ch == "е" and (not previous.isalpha() or previous in _BEFORE_YE):
             key = "ye"
         else:
             key = _CYR.get(ch, ch)
+        previous = ch
         if loose:
             key = key.replace("'", "")
         if key:
@@ -102,15 +103,20 @@ def finditer(
         raise ValueError("query has no searchable characters")
 
     parts: list[str] = []
-    starts: dict[int, int] = {}
-    ends: dict[int, int] = {}
-    pos = 0
+    # Each key position maps back to its source unit. None blocks a match
+    # from starting or ending inside a multi-character expansion.
+    starts: list[int | None] = []
+    ends: list[int | None] = []
     for start, end, key in _units(text, loose):
-        starts[pos] = start
+        starts.append(start)
         parts.append(key)
-        pos += len(key)
-        ends[pos] = end
+        if len(key) > 1:
+            padding = [None] * (len(key) - 1)
+            starts.extend(padding)
+            ends.extend(padding)
+        ends.append(end)
     haystack = "".join(parts)
+    del parts
 
     def in_word(i: int) -> bool:
         if not 0 <= i < len(haystack):
@@ -127,13 +133,31 @@ def finditer(
     offset = 0
     while (left := haystack.find(needle, offset)) != -1:
         right = left + len(needle)
+        a, b = starts[left], ends[right - 1]
         if (
-            left in starts
-            and right in ends
+            a is not None
+            and b is not None
             and not (whole_word and (in_word(left - 1) or in_word(right)))
         ):
-            a, b = starts[left], ends[right]
             yield Match(a, b, text[a:b])
             offset = right
         else:
             offset = left + 1
+
+
+def highlight_html(
+    text: str, query: str, *, loose: bool = False, whole_word: bool = False
+) -> str:
+    """Escape plain text and wrap matches in HTML <mark> elements.
+
+    The result is an HTML body fragment. Pass plain text, never existing markup.
+    """
+    chunks: list[str] = []
+    position = 0
+    for hit in finditer(text, query, loose=loose, whole_word=whole_word):
+        chunks.extend(
+            (escape(text[position : hit.start]), "<mark>", escape(hit.text), "</mark>")
+        )
+        position = hit.end
+    chunks.append(escape(text[position:]))
+    return "".join(chunks)
