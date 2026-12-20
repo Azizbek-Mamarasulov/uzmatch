@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Search Uzbek Latin and Cyrillic text in your browser. Try original spelling, loose apostrophes and whole words, then copy the Python example.">
+<title>UzMatch · O‘zbekcha qidiruv / Uzbek text search</title>
+<link rel="stylesheet" href="style.css">
+<script src="match.js" defer></script>
+<script src="demo.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="logo" href="./"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#114940"/><path d="M10 11v10a8 8 0 0 0 16 0V11M24 27l6 6" fill="none" stroke="#c6fa83" stroke-width="4" stroke-linecap="round"/></svg>UzMatch</a>
+  <nav><a id="docs" href="https://github.com/ravshanbek-ds/uzmatch/blob/main/README.uz.md">Qo‘llanma</a><a href="https://github.com/ravshanbek-ds/uzmatch">GitHub ↗</a><button id="locale" lang="en">English</button></nav>
+</header>
+<main>
+  <section class="intro">
+    <p class="eyebrow">PYTHON 3.10+ &nbsp; / &nbsp; MIT &nbsp; / &nbsp; v0.2.0</p>
+    <h1 id="headline">Ikki yozuv. <em>Bitta qidiruv.</em></h1>
+    <p id="subtitle">Lotin va kirill yozuvidagi o‘zbekcha so‘zlarni toping. Natijada asl imlo saqlanadi.</p>
+  </section>
+  <section class="app">
+    <div class="inputs">
+      <label id="queryLabel" for="query">Qidiruv so‘zi</label>
+      <input type="search" id="query" maxlength="150" value="qoqon" spellcheck="false" autocomplete="off">
+      <label id="textLabel" for="source">Matn</label>
+      <textarea id="source" maxlength="3000" rows="3" spellcheck="false">Qo‘qon — Toshkent
+Қўқон — Тошкент
+Qo'qondan Farg‘onaga</textarea>
+      <div class="options">
+        <label><input type="checkbox" id="loose" checked><span id="markLabel">Apostroflarni e’tiborsiz qoldirish</span></label>
+        <label><input type="checkbox" id="whole"><span id="wordLabel">Faqat butun so‘z</span></label>
+      </div>
+      <div class="presets"><span id="sampleLabel">Misollar</span><button data-id="0">Qo‘qon</button><button data-id="1">Ғишт</button><button data-id="2">olma</button></div>
+    </div>
+    <div class="results">
+      <div class="bar"><strong id="resultLabel">Natija</strong><span id="count" role="status"></span></div>
+      <div id="preview" dir="auto"></div>
+      <div id="spans"></div>
+      <p id="hint"></p>
+    </div>
+  </section>
+  <section class="code">
+    <div class="bar"><strong>Python</strong><button id="copy">Kodni nusxalash</button></div>
+    <pre><code id="python"></code></pre>
+  </section>
+  <footer><span id="local">Bu JavaScript demosida matn brauzeringizda qoladi.</span><a id="install" href="https://github.com/ravshanbek-ds/uzmatch/releases/tag/v0.2.0">UzMatch 0.2.0 ↗</a><a id="report" href="https://github.com/ravshanbek-ds/uzmatch/issues/new?template=matching.md">Xato haqida yozish ↗</a></footer>
+</main>
+<noscript>Enable JavaScript to try UzMatch. Demo uchun JavaScript yoqilgan bo‘lishi kerak.</noscript>
+</body>
+</html>
