@@ -2,7 +2,7 @@
 
 **Find Uzbek text across Latin and Cyrillic scripts. Highlight the original spelling.**
 
-[Oʻzbekcha qoʻllanma](https://github.com/ravshanbek-ds/uzmatch/blob/main/README.uz.md) · [Try in Colab](https://colab.research.google.com/github/ravshanbek-ds/uzmatch/blob/main/examples/quickstart.ipynb) · [SQLite example](https://github.com/ravshanbek-ds/uzmatch/blob/main/examples/catalog.py)
+[Live demo](https://ravshanbek-ds.github.io/uzmatch/#en) · [PyPI](https://pypi.org/project/uzmatch/) · [Oʻzbekcha qoʻllanma](https://github.com/ravshanbek-ds/uzmatch/blob/main/README.uz.md) · [Try in Colab](https://colab.research.google.com/github/ravshanbek-ds/uzmatch/blob/main/examples/quickstart.ipynb) · [SQLite example](https://github.com/ravshanbek-ds/uzmatch/blob/main/examples/catalog.py)
 
 Python 3.10+ · MIT · No runtime dependencies
 
@@ -24,10 +24,10 @@ for hit in finditer(text, "o'zbekiston"):
 ## Install
 
 ```sh
-python -m pip install git+https://github.com/ravshanbek-ds/uzmatch.git@v0.2.0
+python -m pip install uzmatch
 ```
 
-This command requires Git. You can also download the [release source](https://github.com/ravshanbek-ds/uzmatch/releases/tag/v0.2.0), extract it and run `python -m pip install .` in its root. UzMatch processes text locally.
+Try the [browser demo](https://ravshanbek-ds.github.io/uzmatch/#en) without installing anything. Choose a sample or enter your own text, then copy the matching Python code. The Python package runs locally.
 
 ## Highlight a result on a web page
 
