@@ -88,6 +88,10 @@ The CLI processes one line at a time. Line numbers start at 1, and offsets start
 
 ## Contribute
 
+**New to open source?** [Choose a first issue](https://github.com/ravshanbek-ds/uzmatch/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22). You can write in Uzbek or English. Try a [whole-word test](https://github.com/ravshanbek-ds/uzmatch/issues/3), a [CSV example](https://github.com/ravshanbek-ds/uzmatch/issues/2), or a [browser accessibility fix](https://github.com/ravshanbek-ds/uzmatch/issues/12). Check the comments before starting, share your approach and link the issue in your pull request.
+
+Use `main` for the Python package and guides. For browser tasks, start from `gh-pages` and target `gh-pages` when opening the PR.
+
 Found a spelling we missed? [Send a small example](https://github.com/ravshanbek-ds/uzmatch/issues/new?template=matching.md) in Uzbek or English. Include the text, query and expected match. Use invented examples without personal information.
 
 [Contributing](https://github.com/ravshanbek-ds/uzmatch/blob/main/CONTRIBUTING.md) · [Changelog](https://github.com/ravshanbek-ds/uzmatch/blob/main/CHANGELOG.md) · [MIT license](https://github.com/ravshanbek-ds/uzmatch/blob/main/LICENSE)
