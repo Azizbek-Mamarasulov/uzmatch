@@ -43,6 +43,9 @@ def main() -> int:
                 ):
                     print(json.dumps({"line": line, **asdict(match)}, ensure_ascii=False))
                     found = True
+    except UnicodeDecodeError:
+        name = "stdin" if args.file == "-" else args.file
+        parser.error(f"{name}: invalid UTF-8 input")
     except (OSError, UnicodeError) as exc:
         parser.error(str(exc))
     return 0 if found else 1

@@ -4,6 +4,8 @@ import sys
 import unittest
 from html import escape, unescape
 from itertools import product
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from uzmatch import Match, finditer, highlight_html, search_key
 
@@ -80,6 +82,26 @@ class InputTests(unittest.TestCase):
     def test_invalid_utf8(self):
         result = self.run_cli("xyz", data=b"\xff\n")
         self.assertEqual(result.returncode, 2)
+        self.assertIn(b"stdin", result.stderr)
+        self.assertIn(b"UTF-8", result.stderr)
+        self.assertNotIn(b"Traceback", result.stderr)
+
+    def test_invalid_utf8_file(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "malformed.txt"
+            path.write_bytes(b"a\n" * 5000 + b"\xff")
+            result = self.run_cli("xyz", str(path))
+        self.assertEqual(result.returncode, 2)
+        self.assertIn(b"malformed.txt", result.stderr)
+        self.assertIn(b"UTF-8", result.stderr)
+        self.assertNotIn(b"Traceback", result.stderr)
+
+    def test_missing_file(self):
+        with TemporaryDirectory() as directory:
+            result = self.run_cli("xyz", str(Path(directory) / "missing.txt"))
+        self.assertEqual(result.returncode, 2)
+        self.assertIn(b"missing.txt", result.stderr)
+        self.assertIn(b"Errno", result.stderr)
         self.assertNotIn(b"Traceback", result.stderr)
 
     def test_version(self):
