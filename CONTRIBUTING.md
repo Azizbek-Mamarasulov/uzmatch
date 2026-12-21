@@ -2,6 +2,19 @@
 
 You can write issues in English or Uzbek. A short example of a missed match or a false match is useful even without a patch.
 
+## Pick a first contribution
+
+| If you like | Try | Target branch |
+| --- | --- | --- |
+| Python and data | [Group CSV rows without losing duplicate names](https://github.com/ravshanbek-ds/uzmatch/issues/2) | `main` |
+| Uzbek spelling | [Test Cyrillic letters and uppercase forms](https://github.com/ravshanbek-ds/uzmatch/issues/9) | `main` |
+| Browser accessibility | [Improve the copy button on phones](https://github.com/ravshanbek-ds/uzmatch/issues/12) | `gh-pages` |
+| Writing in Uzbek | [Guide a new contributor through their first PR](https://github.com/ravshanbek-ds/uzmatch/issues/16) | `main` |
+
+[Browse open tasks](https://github.com/ravshanbek-ds/uzmatch/issues?q=is%3Aopen%20is%3Aissue%20label%3A%22good%20first%20issue%22). Check the comments for work in progress. If the issue is free, leave a short note about what you plan to try. Work from the target branch listed above and open your pull request against that same branch. Include the issue number and what you tested. For demo tasks, use the issue's browser checks instead of the Python commands below.
+
+**Oʻzbekcha** · Ochiq vazifani tanlang va avval izohlarni oʻqing. Hali hech kim boshlamagan boʻlsa, qanday yechimni sinab koʻrmoqchi ekaningizni yozing. Savolingizni oʻzbekcha berishingiz mumkin.
+
 ## Show the problem
 
 1. Use invented text. Include both the source and the exact query, preserving apostrophes.

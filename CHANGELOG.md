@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- The CLI now names the file or `stdin` when it encounters invalid UTF-8. It no longer reports a misleading byte offset inside a read buffer. Missing files still produce the operating system's error message. Both errors exit with code 2.
+- Thanks to [SahilVFX](https://github.com/SahilVFX) for the fix and regression tests in [#21](https://github.com/ravshanbek-ds/uzmatch/pull/21).
+
 ## 0.2.0
 
 - Add `highlight_html()` for displaying matches in plain text on web pages.
