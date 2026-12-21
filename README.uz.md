@@ -69,3 +69,13 @@ python -m unittest discover -s tests -v
 Birinchi buyruq har bir natijani alohida JSON qatorida chiqaradi. `line` birinchi qator uchun 1 dan, `start` esa har bir qator ichida 0 dan boshlanadi. Qidiruv kompyuteringizda ishlaydi.
 
 Xatoga duch kelsangiz, [misol yuboring](https://github.com/ravshanbek-ds/uzmatch/issues/new?template=matching.md). Matn, soʻrov va kutilgan natijani yozing. Shaxsiy maʼlumotlarni kiritmang.
+
+## Birinchi hissangiz
+
+[Ochiq vazifalardan birini tanlang](https://github.com/ravshanbek-ds/uzmatch/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22). Masalan, [soʻz chegaralarini tekshiring](https://github.com/ravshanbek-ds/uzmatch/issues/3), [CSV bilan ishlashni koʻrsating](https://github.com/ravshanbek-ds/uzmatch/issues/2) yoki [oʻzbekcha yoʻriqnoma yozing](https://github.com/ravshanbek-ds/uzmatch/issues/16).
+
+1. Izohlarda kimdir vazifani boshlaganini tekshiring. Boʻsh boʻlsa, qanday yechim taklif qilayotganingizni yozing.
+2. Python va qoʻllanma uchun `main`, demo sayt uchun `gh-pages` tarmogʻidan boshlang.
+3. Vazifadagi tekshiruvni bajaring. Oʻsha tarmoqqa PR yuboring va tavsifda vazifa raqami bilan tekshiruv natijasini yozing.
+
+Savollarni oʻzbekcha yoki inglizcha berishingiz mumkin. [Hissa qoʻshish qoʻllanmasi](https://github.com/ravshanbek-ds/uzmatch/blob/main/CONTRIBUTING.md)
